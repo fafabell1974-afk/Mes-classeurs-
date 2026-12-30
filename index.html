@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mes classeurs</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#1F4E9E"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
+<style>
+@font-face{font-family:Barlow;font-weight:400;src:url(barlow-400.woff2);font-display:swap}
+@font-face{font-family:Barlow;font-weight:500;src:url(barlow-500.woff2);font-display:swap}
+@font-face{font-family:Barlow;font-weight:600;src:url(barlow-600.woff2);font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(barlow-condensed-600.woff2);font-display:swap}
+:root{--wall:#F4C542;--ink:#1D2025;--soft:#565B63;--line:#D5D8DC;--act:#1F4E9E;--c:#1F4E9E}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--wall);color:var(--ink);color-scheme:light;font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600;line-height:1.08;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:46px;border:0;border-radius:8px;padding:0 16px;background:#fff;font-weight:600}
+button.p{background:var(--act);color:#fff}button.d{color:#B3261E}button.l{background:none;text-decoration:underline;padding:0 6px}
+button:disabled{opacity:.4}
+:focus-visible{outline:3px solid #111;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#shelf{max-width:900px;margin:auto;padding:22px 18px 40px}
+#shelf h1{font-size:clamp(38px,10vw,52px)}
+#q{width:100%;height:50px;border:2px solid var(--ink);border-radius:8px;padding:0 14px;margin:14px 0 0;background:#fff}
+.row{display:flex;gap:10px;align-items:flex-end;overflow-x:auto;padding:26px 6px 0;scrollbar-width:none}
+.board{height:20px;background:#7A4A25;border-radius:2px;box-shadow:0 10px 0 #5E3719,0 22px 18px -6px #0005}
+.spine{flex:none;width:86px;height:300px;padding:0;border-radius:5px 5px 0 0;position:relative;color:#fff;background:linear-gradient(90deg,#0004,#0000 14%,#fff2 40%,#0000 70%,#0005),var(--c);display:flex;flex-direction:column;align-items:center}
+.spine i{width:62px;height:178px;background:#fff;color:var(--ink);margin-top:20px;border-radius:2px;writing-mode:vertical-rl;transform:rotate(180deg);font:600 25px/1.05 "Barlow Condensed",sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px 4px;overflow:hidden;text-align:center}
+.spine b{width:36px;height:36px;border-radius:50%;border:5px solid #C9CDD2;background:#0007;margin-top:22px;box-shadow:0 1px 2px #0008}
+.spine small{font-size:14px;font-weight:600;margin-top:7px}
+.spine.new{background:none;border:3px dashed var(--ink);border-bottom:0;color:var(--ink);justify-content:center;font-size:17px;line-height:1.2;white-space:normal}
+.card{background:#fff;border-radius:10px;padding:16px;margin-top:16px}
+.card h2{font-size:25px;margin-bottom:6px}.card p{margin:4px 0 10px}
+.hit{display:flex;width:100%;text-align:left;justify-content:space-between;gap:12px;align-items:center;border-radius:0;border-top:1px solid var(--line);padding:9px 0;font-weight:500;background:none}
+.hit small{display:block;color:var(--soft);font-weight:400;font-size:15px;line-height:1.3}.hit em{font-style:normal;flex:none;font-size:15px;font-weight:600}
+.late{color:#B3261E}.btns{display:flex;flex-wrap:wrap;gap:8px}.btns button{background:#EDEFF2}.btns button.p{background:var(--act)}
+</style>
+<style>
+#seuil{min-height:100dvh;display:grid;place-items:center;padding:20px}
+#seuil form,#seuil .f{background:#fff;border-radius:12px;padding:22px;width:min(440px,100%);display:grid;gap:13px}
+#seuil img{width:84px;border-radius:18px}#seuil h1{font-size:36px}#seuil p{margin:0}
+#seuil input:not([type=checkbox]){width:100%;min-height:50px;border:1.5px solid #8A9099;border-radius:7px;padding:8px 11px;font-size:18px;font-weight:400;background:#fff}
+#seuil button:not(.p):not(.l){background:#EDEFF2}#seuil .e{color:#B3261E;font-weight:600}
+.cle{font:600 23px/1.5 ui-monospace,monospace;background:#FFF3C9;border-radius:8px;padding:12px;text-align:center;user-select:all}
+</style>
+<div id="seuil"></div>
+<main id="shelf" hidden>
+ <h1>Mes classeurs</h1>
+ <input id="q" type="search" placeholder="Chercher un papier" aria-label="Chercher un papier" autocomplete="off">
+ <div id="hits" class="card" hidden></div>
+ <div id="spines" class="row"></div><div class="board"></div>
+ <section id="soon" class="card" style="margin-top:44px" hidden><h2>À renouveler</h2><div></div></section>
+ <section class="card" id="save" style="margin-top:44px"><h2>Sauvegarde</h2><p id="saveTxt"></p>
+  <div class="btns"><button class="p" id="bSave">Sauvegarder</button><button id="bRest">Restaurer</button><button id="bTrash">Corbeille</button><button id="bCode">Changer le code</button><button id="bVerr">Verrouiller</button><button id="bInst" hidden>Installer l’appli</button></div>
+  <p style="font-size:15px;color:var(--soft);margin:12px 0 0">Vos papiers restent sur cet appareil, chiffrés avec votre code. Ils ne sont envoyés nulle part. Si vous perdez le téléphone, seule une sauvegarde gardée ailleurs permet de les retrouver.</p></section>
+</main>
+
+<style>
+#binder{position:fixed;inset:0;background:var(--c);display:flex;flex-direction:column;color:#fff}
+#bar{display:flex;align-items:center;gap:8px;padding:8px 10px}
+#bar h2{flex:1;font-size:25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar button{background:#0003;color:#fff;padding:0 13px}#bar #bBack{font-size:26px;padding:0;width:46px}#bar button.a{background:#fff;color:var(--ink)}
+#stage{flex:1;container-type:size;position:relative;display:grid;place-items:center;touch-action:pan-y;overflow:hidden;background:linear-gradient(90deg,#0005,#0000 60px)}
+#book{--w:min(calc(100cqw - 74px),calc((100cqh - 16px)/1.38),620px);position:relative;width:var(--w);height:min(calc(100cqh - 12px),calc(var(--w)*1.74));margin-right:14px;perspective:1800px;color:var(--ink)}
+.sheet{position:absolute;inset:0;background:#fff;border-radius:3px;transform-origin:0 50%;box-shadow:0 2px 10px #0006;padding:12px 10px 12px 34px;display:flex;flex-direction:column;overflow:hidden;backface-visibility:hidden;--h:radial-gradient(circle at 16px 50%,var(--c) 6px,#0000 6.5px)}
+.sheet::before{content:"";position:absolute;left:0;top:0;bottom:0;width:32px;background:var(--h) 0 -34%/32px 100% no-repeat,var(--h) 0 34%/32px 100% no-repeat;background-position:0 calc(var(--bh,500px)*-.22),0 calc(var(--bh,500px)*.22)}
+.sheet.out{animation:out .5s ease-in both}.sheet.in{animation:out .5s ease-out reverse both}
+@keyframes out{to{transform:rotateY(-105deg)}}
+.under{position:absolute;inset:3px -4px -4px 3px;background:#E4E6E9;border-radius:3px;box-shadow:3px 3px 0 #C9CCD1}
+.ring{position:absolute;left:-22px;width:44px;height:26px;border:6px solid #C3C8CE;border-bottom-color:#8D949C;border-radius:50%/60%;z-index:5;margin-top:-13px;pointer-events:none;clip-path:inset(0 0 38% 0)}
+#tabs{position:absolute;left:100%;top:0;bottom:0;width:36px;display:flex;flex-direction:column;gap:2px;margin-left:-2px}
+#tabs button{flex:1;min-height:0;padding:0;border-radius:0 8px 8px 0;font:600 19px "Barlow Condensed",sans-serif;background:var(--t);color:var(--ink);box-shadow:1px 1px 3px #0005}
+#tabs button.on{width:44px;margin-right:-8px;background:#fff}
+.sheet h3{font-size:28px;padding:4px 0 8px}
+.scr{overflow-y:auto;flex:1;overscroll-behavior:contain}
+.ix{display:flex;gap:10px;width:100%;align-items:center;border-radius:0;border-bottom:1px solid var(--line);padding:0;background:none;text-align:left;font-weight:500;min-height:44px;line-height:1.2}
+.ix b{flex:none;width:30px;height:30px;border-radius:5px;background:var(--t);display:grid;place-items:center;font:600 18px "Barlow Condensed",sans-serif}.ix span{flex:1}.ix small{color:var(--soft);font-size:14px}
+.sc{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:#fffc;margin-bottom:7px;padding:0 13px;border-radius:0 9px 9px 0;line-height:1.2}.sc small{color:#2F333A;font-size:14px}
+.bas{display:grid;gap:8px;padding-top:12px}.bas button:not(.p){background:#fffc}
+.pg{flex:1;display:grid;place-items:center;overflow:hidden;padding:0;background:none;border-radius:0;min-height:0}
+.pg canvas{max-width:100%;max-height:100%;display:block;box-shadow:0 0 0 1px var(--line)}
+#foot{padding:8px 10px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:54px 1fr 54px;gap:8px;align-items:center;text-align:center}
+#foot>button{background:#fff;color:var(--ink);font-size:26px;padding:0;height:54px}
+#cap b{display:block;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cap small{font-size:15px}
+#acts{grid-column:1/-1;display:flex;gap:8px;justify-content:center}#acts button{background:#0003;color:#fff;flex:1;max-width:180px}
+</style>
+<section id="binder" hidden>
+ <div id="bar"><button id="bBack" aria-label="Retour à l’étagère">‹</button><h2 id="bName"></h2><button id="bSet">Régler</button><button class="a" id="bAdd">+ Ajouter</button></div>
+ <div id="stage"><div id="book"><div class="under"></div><div class="ring" style="top:28%"></div><div class="ring" style="top:72%"></div><nav id="tabs" aria-label="Intercalaires"></nav></div></div>
+ <div id="foot"><button id="bPrev" aria-label="Feuille précédente">‹</button><div id="cap" aria-live="polite"></div><button id="bNext" aria-label="Feuille suivante">›</button>
+  <div id="acts"><button id="bZoom">Agrandir</button><button id="bInfo">Modifier</button><button id="bExp">Enregistrer</button></div></div>
+</section>
+
+<style>
+dialog{border:0;border-radius:12px;padding:0;width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 20px);color:var(--ink);background:#fff}
+dialog::backdrop{background:#000a}
+dialog form,.dl{padding:18px;display:grid;gap:13px}dialog h2{font-size:29px}
+label{display:grid;gap:3px;font-weight:600;font-size:16px}label.k{display:flex;gap:10px;align-items:center;font-weight:500;min-height:44px}label.k input{width:24px;height:24px;flex:none}
+dialog input:not([type=checkbox]):not([type=color]),dialog select,dialog textarea{width:100%;min-height:48px;border:1.5px solid #8A9099;border-radius:7px;padding:8px 11px;background:#fff;font-weight:400;font-size:17px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.end{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}dialog button:not(.p):not(.l){background:#EDEFF2}
+.cols{display:flex;gap:10px;flex-wrap:wrap}.cols button{width:46px;height:46px;background:var(--c)!important;padding:0;border-radius:50%}.cols button[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:2px}
+.big{display:grid;gap:10px}.big button{min-height:62px;font-size:18px}
+#zoom{position:fixed;inset:0;background:#15171A;z-index:20;display:flex;flex-direction:column}
+#zoom>div:first-child{flex:1;overflow:auto;display:grid;place-items:center;touch-action:pan-x pan-y}#zoom canvas{display:block;margin:auto}
+#zoom .z{display:flex;gap:8px;padding:10px;justify-content:center}
+#toast{position:fixed;inset:66px auto auto 50%;translate:-50% 0;background:var(--ink);color:#fff;border-radius:9px;padding:11px 16px;z-index:40;max-width:calc(100vw - 24px);width:max-content;gap:12px;align-items:center;margin:0;border:0}
+#toast:popover-open{display:flex}
+#toast button{background:none;color:#FFD75E;min-height:34px;padding:0 4px}
+</style>
+<dialog id="dlg"></dialog>
+<div id="zoom" hidden><div></div><div class="z"><button data-z="-1" aria-label="Réduire">−</button><button data-z="1" aria-label="Agrandir">+</button><button data-z="0">Fermer</button></div></div>
+<div id="toast" popover="manual" role="status"></div>
+<input type="file" id="fCam" accept="image/*" capture="environment" hidden><input type="file" id="fAny" accept="image/*,application/pdf" multiple hidden><input type="file" id="fZip" hidden>
+<script src="pdf.min.js"></script><script src="fflate.js"></script><script src="coffre.js"></script><script src="app.js"></script>
+</body></html>
